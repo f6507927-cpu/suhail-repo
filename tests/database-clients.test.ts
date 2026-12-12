@@ -1,8 +1,25 @@
+import { X509Certificate } from "node:crypto";
 import { rootCertificates } from "node:tls";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { databaseUrl } from "../src/db/connection-url";
 import { cliConnection } from "../scripts/db/connection";
+
+function currentRootCa(): string {
+  const now = Date.now();
+  const certificate = rootCertificates.find((pem) => {
+    const parsed = new X509Certificate(pem);
+    return (
+      parsed.ca &&
+      Date.parse(parsed.validFrom) <= now &&
+      Date.parse(parsed.validTo) > now
+    );
+  });
+  if (!certificate) {
+    throw new Error("No currently valid CA found in node:tls rootCertificates");
+  }
+  return certificate;
+}
 vi.mock("server-only", () => ({}));
 const mocks = vi.hoisted(() => ({
   postgres: vi.fn(() => ({ fixture: true })),
@@ -122,7 +139,7 @@ describe("database credential separation", () => {
     "wires role refusal into the actual lazy %s client in %s mode",
     async (key, mode) => {
       vi.stubEnv("NODE_ENV", mode);
-      vi.stubEnv("SUPABASE_DB_CA_CERT", rootCertificates[0]);
+      vi.stubEnv("SUPABASE_DB_CA_CERT", currentRootCa());
       const username =
         key === "DATABASE_URL_APP"
           ? "suhail_app.project"
