@@ -1,5 +1,17 @@
 # Suhail — Decision Log
 
+## Sign-up methods — Google, email OTP and phone SMS OTP (design only)
+
+**Proposed, pending founder review.** Documentation only: no code, schema, migration, provider key or Supabase change is applied by these entries. Detail is in [SIGNUP_DESIGN.md](SIGNUP_DESIGN.md). The next migration number will be `0027` (not written yet).
+
+| ID | Decision |
+| --- | --- |
+| D-225 | **Sign-up methods and passwordless policy (design only).** Existing Google sign-in stays unchanged; add passwordless email one-time code and phone SMS one-time code, with no passwords anywhere. Users who sign up through any of these methods receive `role = user` only; existing admin and analyst MFA (AAL2 + verified TOTP, D-47) is unchanged. Phone sign-in ships behind a feature flag that is OFF by default until an SMS provider (O-8) and a monthly SMS budget are chosen. |
+| D-226 | **Required name at sign-up; no birthdate collected (design only).** Collect a required display name (`full_name`) and a verified email address or verified phone number at sign-up. Birthdate is not collected because nothing in the product needs it. Design a single "I am 18 or older" confirmation behind an OFF-by-default flag, shown only if the founder asks for it later. |
+| D-227 | **Verified-only account linking (design only).** Never merge accounts silently on an unverified match. Automatic linking applies only when both sides have verified control of the exact same email address. Signing in with a phone number while signed out does not merge with an existing Google/email account; linking across email and phone requires explicit authenticated verification from `/account`, and conflicts fail without revealing whether another account exists. |
+| D-228 | **OTP abuse, cost controls, non-enumeration and CI safety (design only).** Enforce server-side per-email, per-phone and per-IP rate limits (stored using keyed hashes, never raw PII), server-verified bot protection on the code-request step, identical non-enumerating responses regardless of account existence, single-use expiring 6-digit codes with attempt limits, and an atomic monthly SMS cap that alerts at 80% and auto-disables phone sign-in at 100%. Add non-PII OTP, linking and SMS-budget audit events to `audit()`. Real email and SMS providers must fail closed and refuse to run under test or CI; CI uses fake providers only. |
+| D-229 | **Deferred legal text, pending Arabic wording and phasing (design only).** Legal and privacy-policy prose is deferred; `docs/SIGNUP_DESIGN.md` lists the exact policy statements required for O-6/O-7 without writing policy text. Every new UI string is listed in `docs/SIGNUP_DESIGN.md` with an English fallback and marked `PENDING HUMAN-AUTHORED ARABIC`, with no Arabic written here. Implementation is phased across three separate PRs: S1 (email OTP and name), S2 (phone OTP behind flag), and S3 (admin abuse dashboard). |
+
 ## AI research P4 — gated stock-page publication
 
 | ID | Decision |
