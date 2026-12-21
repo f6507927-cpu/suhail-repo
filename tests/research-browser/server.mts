@@ -15,8 +15,9 @@ const out = resolve("generated-artifacts/research-ui");
 await mkdir(out, { recursive: true });
 await build({ entryPoints: ["tests/research-browser/client.tsx"], outfile: `${out}/client.js`,
   bundle: true, platform: "browser", format: "esm", jsx: "automatic",
-  define: { "process.env.NODE_ENV": '"test"' },
+  define: { "process.env.NODE_ENV": '"test"', "process.env": "{}" },
   alias: { "@": resolve("src"), "@/i18n/navigation": resolve("tests/browser-fixture/navigation.tsx"),
+    "next/image": resolve("tests/browser-fixture/image.tsx"),
     "next/navigation": resolve("tests/research-browser/navigation.ts") } });
 const css = await postcss([tailwindcss()]).process(await readFile("src/app/globals.css", "utf8"),
   { from: resolve("src/app/globals.css") });

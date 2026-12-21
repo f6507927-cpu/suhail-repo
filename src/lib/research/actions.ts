@@ -149,6 +149,58 @@ export async function transitionResearchDraft(form: FormData): Promise<ResearchA
     refresh(); return { ok: true, id };
   } catch { return errorResult(); }
 }
+export async function startResearchReview(form: FormData): Promise<ResearchActionResult> {
+  await requireRole(roles);
+  try {
+    const id = uuid.parse(form.get("draft_id"));
+    await withAdminAction(roles, async (tx, actor) => {
+      await assertActiveAnalyst(tx, actor.id);
+      const { draft, packet } = await lockedDraft(tx, id);
+      if (draft.state !== "generated") return;
+      assertTransition(draft.state, "in_review", 0);
+      const updated = { ...draft, state: "in_review" as const };
+      await recordResearch(tx, actor, "research_transition", updated, packet.packet_hash, "generated", "in_review", { note: "auto_open_in_review" });
+      await tx.update(researchDraft).set({ state: "in_review" }).where(eq(researchDraft.id, id));
+    });
+    refresh();
+    return { ok: true, id };
+  } catch { return errorResult(); }
+}
+export async function saveAndApproveResearchDraft(form: FormData): Promise<ResearchActionResult> {
+  await requireRole(roles);
+  try {
+    const id = uuid.parse(form.get("draft_id"));
+    const parsed = modelDraftSchema.parse(JSON.parse(z.string().max(750_000).parse(form.get("text"))));
+    const reasons = z.array(z.enum(EDIT_REASONS)).min(1).parse(form.getAll("edit_reasons"));
+    const checklist = z.record(z.enum(CHECKLIST), z.boolean()).parse(
+      JSON.parse(z.string().parse(form.get("checklist")))) as Checklist;
+    const [row] = await dbApp.select({ security_id: researchDraft.security_id }).from(researchDraft).where(eq(researchDraft.id, id));
+    if (!row) return errorResult();
+    const settings = await validationSettings(row.security_id, new Date().toISOString());
+    await withAdminAction(roles, async (tx, actor) => {
+      await assertActiveAnalyst(tx, actor.id);
+      await tx.execute(researchWriteLock);
+      const { draft, packet } = await lockedDraft(tx, id, expectedHash(form));
+      assertTransition(draft.state, "edited", 0);
+      const text = assembleDraft(parsed, packet);
+      const issues = validateResearchDraft(text, packet, settings);
+      const hash = researchTextHash(text);
+      const [saved] = await tx.update(researchDraft).set({ analyst_text: text, text_hash: hash,
+        validation_text_hash: hash, validation_results: issues, state: "edited" }).where(eq(researchDraft.id, id)).returning();
+      await recordResearch(tx, actor, "research_edited", saved, packet.packet_hash, draft.state, "edited", { edit_reasons: reasons });
+      assertTransition("edited", "in_review", 0);
+      const reviewed = { ...saved, state: "in_review" as const };
+      await recordResearch(tx, actor, "research_transition", reviewed, packet.packet_hash, "edited", "in_review", { note: "save_and_approve" });
+      await tx.update(researchDraft).set({ state: "in_review" }).where(eq(researchDraft.id, id));
+      assertTransition("in_review", "approved", blockingCount(issues), checklist);
+      const approved = { ...reviewed, state: "approved" as const, validation_results: issues, validation_text_hash: hash };
+      await recordResearch(tx, actor, "research_transition", approved, packet.packet_hash, "in_review", "approved", { checklist, note: "save_and_approve" });
+      await tx.update(researchDraft).set({ state: "approved", validation_results: issues, validation_text_hash: hash })
+        .where(eq(researchDraft.id, id));
+    });
+    refresh(); return { ok: true, id };
+  } catch { return errorResult(); }
+}
 export async function saveResearchSettings(form: FormData): Promise<ResearchActionResult> {
   await requireRole(["admin"]);
   try {

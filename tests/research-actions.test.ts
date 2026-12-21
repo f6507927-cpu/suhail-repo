@@ -6,7 +6,7 @@ vi.mock("../src/lib/auth/guards", () => ({ requireRole: auth.requireRole }));
 vi.mock("../src/lib/auth/actions", () => ({ withAdminAction: auth.withAdminAction }));
 vi.mock("../src/db/app", () => ({ dbApp: { select: auth.select } }));
 vi.mock("../src/lib/research/publication", () => ({ recordPublication: auth.recordPublication }));
-import { changeResearchGate, changeResearchPublication, reconcileResearchDraft, requestResearchDraft, requestResearchRefresh } from "../src/lib/research/actions";
+import { changeResearchGate, changeResearchPublication, reconcileResearchDraft, requestResearchDraft, requestResearchRefresh, startResearchReview } from "../src/lib/research/actions";
 beforeEach(() => { vi.resetAllMocks(); auth.requireRole.mockResolvedValue({}); });
 describe("PR19 actual server action boundaries", () => {
   it.each([["draft", requestResearchDraft, "security_id"], ["refresh", requestResearchRefresh, "draft_id"]] as const)(
@@ -64,5 +64,12 @@ describe("PR19 actual server action boundaries", () => {
     const form = new FormData(); form.set("draft_id", "00000000-0000-4000-8000-000000000001"); form.set("kind", "published");
     expect(await changeResearchPublication(form)).toMatchObject({ ok: false });
     expect(auth.revalidatePath).not.toHaveBeenCalled();
+  });
+  it("startResearchReview requires admin/editor role and delegates through withAdminAction", async () => {
+    auth.withAdminAction.mockResolvedValueOnce({ ok: true, message: "Draft moved to in review." });
+    const form = new FormData();
+    form.set("draft_id", "00000000-0000-4000-8000-000000000001");
+    expect(await startResearchReview(form)).toMatchObject({ ok: true });
+    expect(auth.withAdminAction).toHaveBeenCalledWith(["admin", "editor"], expect.any(Function));
   });
 });

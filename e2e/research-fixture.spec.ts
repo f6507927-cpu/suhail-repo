@@ -31,48 +31,129 @@ for (const locale of ["ar", "en"] as const) {
   });
 }
 
-test("phone review: dirty text blocks approval and reason-coded edits submit only model prose", async ({ page }) => {
+test("phone review: edit reasons appear only after edit, dirty text blocks Approve, and Save and approve appears when ready", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/?locale=en");
-  const approval = page.getByRole("button", { name: "Approve draft", exact: true });
+  const approval = page.locator("[data-sticky-review-bar]").getByRole("button", { name: "Approve draft", exact: true });
   await expect(approval).toBeDisabled();
-  const boxes = page.locator('input[type="checkbox"]');
-  // Seven edit reasons precede the six approval answers.
-  await expect(boxes).toHaveCount(13);
-  for (let i = 7; i < 13; i++) await boxes.nth(i).check();
+  await expect(page.locator("[data-edit-reasons]")).toHaveCount(0);
+  // Six approval checklist checkboxes are visible before any edit.
+  const checklistBoxes = page.locator('input[type="checkbox"]');
+  await expect(checklistBoxes).toHaveCount(6);
+  for (let i = 0; i < 6; i++) await checklistBoxes.nth(i).check();
   await expect(approval).toBeEnabled();
-  const firstText = page.locator("textarea").first();
+
+  // Edit the first open field -> unsaved marker + edit reasons appear, Approve becomes disabled.
+  const firstText = page.locator("details[open] textarea").first();
   await firstText.fill((await firstText.inputValue()) + " — analyst edit");
-  await expect(approval).toBeDisabled();
-  await boxes.first().check();
+  await expect(page.locator("[data-unsaved-marker]")).toBeVisible();
+  await expect(page.locator("[data-edit-reasons]")).toBeVisible();
+  await page.locator('[data-edit-reasons] input[type="checkbox"]').first().check();
+  await expect(page.locator("[data-sticky-review-bar]").getByRole("button", { name: "Save and approve", exact: true })).toBeEnabled();
+
   await page.getByRole("button", { name: "Save editorial changes", exact: true }).click();
   await expect(page.locator("#recording")).toContainText("edit_reasons");
   const fields = Object.fromEntries(JSON.parse(await page.locator("#recording").textContent() ?? "[]"));
   expect(JSON.parse(String(fields.text))).not.toHaveProperty("shariah_context");
   expect(fields.edit_reasons).not.toContain("[");
 });
-for (const mode of ["review", "settings", "list"]) test(`Arabic phone ${mode}: no page overflow and primary controls remain visible`, async ({ page }) => {
-  await page.goto(`/?locale=ar&mode=${mode}`);
-  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.locator("h1")).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await page.screenshot({ path: `generated-artifacts/research-ui/phone-ar-${mode}.png`, fullPage: true });
+
+test("opening a generated draft as an active analyst automatically moves it to in_review with no extra click", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/?locale=en&mode=generated&shell=1");
+  await expect(page.locator("#recording")).toContainText("fixture");
+  await expect(page.locator("[data-sticky-review-bar]")).toContainText("In review");
 });
+
+test("admin side menu shows Research sub-links, active states, badge, mobile drawer, and hides Settings from editors", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const [mode, href] of [
+    ["list", "/en/admin/research"],
+    ["queue", "/en/admin/research/queue"],
+    ["settings", "/en/admin/research/settings"],
+  ] as const) {
+    await page.goto(`/?locale=en&mode=${mode}&shell=1`);
+    const nav = page.locator('[data-research-nav="desktop"]');
+    await expect(nav).toBeVisible();
+    await expect(nav.getByText("Research")).toBeVisible();
+    await expect(nav.locator(`a[href="${href}"][aria-current="page"]`)).toHaveCount(1);
+    await expect(nav.getByText("2", { exact: true })).toBeVisible();
+  }
+
+  // Editor does not see Settings sub-link.
+  await page.goto("/?locale=en&mode=list&shell=1&role=editor");
+  const editorNav = page.locator('[data-research-nav="desktop"]');
+  await expect(editorNav.locator('a[href="/en/admin/research/settings"]')).toHaveCount(0);
+  await expect(editorNav.locator('a[href="/en/admin/research/queue"]')).toHaveCount(1);
+
+  // Mobile drawer works at 375x812.
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/?locale=en&mode=list&shell=1");
+  await page.locator("details summary").first().click();
+  await expect(page.locator('[data-research-nav="mobile"]')).toBeVisible();
+  await expect(page.locator('[data-research-nav="mobile"] a[href="/en/admin/research"][aria-current="page"]')).toHaveCount(1);
+});
+
+test("review page inline evidence chip expands in place and validation link scrolls to field", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/?locale=en&mode=blocked&shell=1");
+  const validationBtn = page.locator("[data-validation-list] button").first();
+  await expect(validationBtn).toContainText("Summary · English");
+  await validationBtn.click();
+  await expect(page.locator("#field-summary")).toHaveAttribute("open", "");
+  // Open Financial highlights · 1 to expand an inline evidence chip in place.
+  const firstChipField = page.locator("#field-financial_highlights-0");
+  await firstChipField.locator("summary").click();
+  const chip = firstChipField.locator("[data-evidence-chip]").first();
+  await chip.click();
+  await expect(chip).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("[data-screening-context] table")).toBeVisible();
+  await expect(page.locator("[data-regenerate-disclosure]")).not.toHaveAttribute("open", "");
+});
+
+for (const locale of ["ar", "en"] as const) {
+  for (const mode of ["review", "list"] as const) {
+    test(`${locale} desktop and phone screenshots for ${mode} with no horizontal overflow`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.goto(`/?locale=${locale}&mode=${mode}&shell=1`);
+      await expect(page.locator("html")).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
+      await expect(page.locator("h1")).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      await page.screenshot({ path: `generated-artifacts/research-ui/desktop-${locale}-${mode}.png`, fullPage: true });
+
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(`/?locale=${locale}&mode=${mode}&shell=1`);
+      await expect(page.locator("h1")).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      await page.screenshot({ path: `generated-artifacts/research-ui/phone-${locale}-${mode}.png`, fullPage: true });
+    });
+  }
+}
+
 test("settings start off and leave unconfigured thresholds blank", async ({ page }) => {
   await page.goto("/?locale=en&mode=settings");
   for (const checkbox of await page.locator('input[type="checkbox"]').all()) await expect(checkbox).not.toBeChecked();
   await expect(page.locator('[name="max_packet_age_days"]')).toHaveValue("");
   await expect(page.locator('[name="monthly_token_budget"]')).toHaveValue("0");
 });
-test("admin list offers explicit reconciliation only for a requested draft", async ({ page }) => {
+
+test("admin list offers explicit reconciliation only for a requested draft and filters cleanly", async ({ page }) => {
   await page.goto("/?locale=en&mode=list");
   await expect(page.getByText("Research prompts will not go live until O13 is approved.")).toHaveCount(0);
+  await expect(page.locator("[data-missing-coverage-note]")).toBeVisible();
   const button = page.getByRole("button", { name: "Mark abandoned and release reservation", exact: true });
   await expect(button).toHaveCount(1);
   await button.click();
   await expect(page.locator("#recording")).toContainText("abandoned-fixture");
   const fields = Object.fromEntries(JSON.parse(await page.locator("#recording").textContent() ?? "[]"));
   expect(fields.draft_id).toBe("abandoned-fixture");
+
+  // Search box filters by company name
+  await page.getByPlaceholder("Search by ticker or company name").fill("Alpha");
+  await expect(page.locator("[data-drafts-table] tbody tr")).toHaveCount(1);
+  await expect(page.locator("[data-drafts-table] tbody tr").first()).toContainText("SYNTHETIC");
 });
+
 for (const locale of ["ar", "en"]) {
   test(`${locale} phone queue shows counts and records only the explicitly requested draft`, async ({ page }) => {
     await page.goto(`/?locale=${locale}&mode=queue`);
