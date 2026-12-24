@@ -141,7 +141,7 @@ export function ResearchList({
       />
       {!generationApproved && (
         <aside className="mb-5 border-s-2 border-border bg-secondary/50 px-4 py-3 text-sm leading-6">
-          {reviewText(locale, "Research prompts will not go live until O13 is approved.")}
+          {reviewText(locale, "Research drafts cannot be generated until the research prompt is approved.")}
         </aside>
       )}
       <form
@@ -165,7 +165,7 @@ export function ResearchList({
             name="guidance"
             maxLength={1200}
             className="w-full border border-input bg-background px-3"
-            placeholder={reviewText(locale, "Focus for the analyst")}
+            placeholder={reviewText(locale, "What should the draft focus on?")}
           />
         </label>
         <button
@@ -176,7 +176,7 @@ export function ResearchList({
         </button>
         {missingCoverageCount > 0 && (
           <p className="text-xs text-muted-foreground sm:col-span-3" data-missing-coverage-note>
-            {reviewText(locale, "Some in-universe stocks are not listed because they have no assigned coverage analyst.")}
+            {reviewText(locale, "Some stocks are not listed because they have no assigned coverage analyst.")}
           </p>
         )}
         {feedback && <div className="sm:col-span-3"><Message error={failed}>{feedback}</Message></div>}
@@ -299,7 +299,7 @@ export function ResearchList({
                     <div className="flex flex-wrap gap-2">
                       <a
                         href={localePath(locale, `/admin/research/${encodeURIComponent(row.id)}`)}
-                        className="inline-flex min-h-11 items-center justify-center whitespace-nowrap bg-secondary px-3 text-xs font-medium hover:bg-muted"
+                        className="inline-flex min-h-11 items-center justify-center bg-secondary px-3 text-center text-xs font-medium hover:bg-muted"
                       >
                         {reviewText(locale, "Inspect draft")}
                       </a>
@@ -310,7 +310,7 @@ export function ResearchList({
                           onClick={() => void reconcile(row.id)}
                           className="min-h-11 border border-border px-3 py-1.5 text-start text-xs leading-snug"
                         >
-                          {reviewText(locale, "Mark abandoned and release reservation")}
+                          {reviewText(locale, "Mark as abandoned and release reserved tokens")}
                         </button>
                       )}
                     </div>

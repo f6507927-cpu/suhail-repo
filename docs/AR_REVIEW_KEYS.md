@@ -1,6 +1,6 @@
 # Live Arabic review keys
 
-Generated deterministically by `pnpm ar-review:list`. Live pending rows: **157**.
+Generated deterministically by `pnpm ar-review:list`. Live pending rows: **4**.
 
 ## Boundaries and coverage
 
@@ -36,6 +36,10 @@ Private P2 research rows are explicitly listed as PENDING HUMAN-AUTHORED ARABIC
 under D-216: the P2 brief forbids inventing/machine-translating Arabic UI wording.
 This is a request for human wording, not a draft proposal or approval; the
 exception is restricted to exact private research call sites, not public copy.
+D-233 (24 December 2026) is the founder's one-time exception: AI-drafted Arabic
+for the enumerated rows is applied from src/i18n/approved-arabic-research.ts and
+pinned in tests/fixtures/arabic-research-approval.json, with no native-speaker
+check yet. New research copy still needs human-authored wording.
 Neither file is imported by the application.
 
 Contexts identify rendered/conditionally rendered call sites, including
@@ -87,146 +91,6 @@ This inventory includes their actual callers, including breadcrumbs, version
 sections and recovery-screen home/retry controls. D-107 approved these recorded
 origins; unknown future navigation copy is not approved or invented.
 
-## Accounts and administration — private routes
-
-| Key/source | Page/component rendering context | Current English source | Arabic draft — UNAPPROVED, documentation only | Approved Arabic (leave empty until approved) |
-| --- | --- | --- | --- | --- |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchNavGroup.tsx:51 | in review | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Private page metadata: src/app/[locale]/(private)/admin/(protected)/research/queue/page.tsx:13; Rendered/conditionally rendered: src/components/research/ResearchList.tsx:194 | Research refresh queue | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:432 | blocking issues | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:50 | Save gate decision | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:50 | Publication gate | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ScreeningContextTable.tsx:32 | No screening context recorded in this packet. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:104; Rendered/conditionally rendered: src/components/research/ResearchQueue.tsx:27 | Research request submitted. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/PublicationControls.tsx:43 | Publish approved research | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:45 | Sector name | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:50 | Founder decision ID | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:276 | Draft must be in review before approval. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/RefreshPassages.tsx:44 | Packet changes | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:47 | Enable AI research publishing | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:584 | changed fields | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:244 | No research drafts yet | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:557 | Field-by-field editorial review | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:187 | Draft queue | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:806 | All six answers are required to approve. Approval never publishes. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:413 | Draft ID | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:762 | Read-only results generated by the screening system; these are not editable draft prose. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:217 | Filter by state | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/PublicationControls.tsx:40 | Research is no longer current | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/PublicationControls.tsx:44; Rendered/conditionally rendered: src/components/research/ResearchList.tsx:83; Rendered/conditionally rendered: src/components/research/ResearchList.tsx:87; Rendered/conditionally rendered: src/components/research/ResearchQueue.tsx:27; Rendered/conditionally rendered: src/components/research/ResearchQueue.tsx:30; Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:307; Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:311 | Action could not be completed. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:250 | Adjust your search or filters to view other drafts. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:279 | Blocking issues remain | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:886 | Estimated token cost | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:510 | No generated text is available. Inspect the failure details before retrying. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:45 | No separate limit | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:168 | Focus for the analyst | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:460; Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:849 | Approve draft | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:263; Rendered/conditionally rendered: src/components/research/ResearchList.tsx:295 | Age | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:905 | Regenerate draft | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/PublicationControls.tsx:40 | Editorial withdrawal | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:50 | Enable publication gate | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:716 | Risk coverage | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchQueue.tsx:52; Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:515 | Analyst view needs review | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:760 | Code-owned screening context | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:517 | The analyst view remains hidden without a passing default screening result. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:50 | The gate is off by default. This setting cannot publish drafts. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:379 | Draft metadata | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:405 | Evidence packet date | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:883 | Use only after reviewing why the prior output failed or needs correction. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:304; Rendered/conditionally rendered: src/components/research/ResearchQueue.tsx:59 | Inspect draft | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/PublicationControls.tsx:39 | Choose a withdrawal reason | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/RefreshPassages.tsx:34 | Compared with the last approved draft. Full-text validation still applies. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:163 | Optional guidance | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:892 | Regeneration guidance | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:43 | Research scope and evidence limits | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Private page metadata: src/app/[locale]/(private)/admin/(protected)/research/settings/page.tsx:12; Rendered/conditionally rendered: src/components/research/ResearchList.tsx:198 | Research settings | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:409 | Model | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:45 | Sector stock limit | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/PublicationControls.tsx:33; Rendered/conditionally rendered: src/components/research/ResearchList.tsx:282 | Research publication | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ScreeningContextTable.tsx:100; Rendered/conditionally rendered: src/components/research/ScreeningContextTable.tsx:84 | Rule | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:249 | Choose a covered security above to begin an evidence-led review. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:44 | A blank limit allows the configured active-stock cap to apply. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ScreeningContextTable.tsx:94 | All recorded screening rules passed with no additional issues. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Private page metadata: src/app/[locale]/(private)/admin/(protected)/research/[id]/page.tsx:29 | Review research | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchQueue.tsx:43 | An active analyst profile is required to request a refresh. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/RefreshPassages.tsx:40 | Changed evidence | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:666 | Paired reference | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/PublicationControls.tsx:37 | Withdrawal reason | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:154 | Choose a covered security | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:621 | Edited | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchEntryLink.tsx:5 | Research drafts and controls | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchQueue.tsx:56 | Refresh in progress | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:284 | Unticked checklist items | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/RefreshPassages.tsx:33 | Changed passages | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:189 | Blocking checks remain visible until resolved. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchQueue.tsx:62 | No outdated research drafts. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:681 | Original figure tokens were removed from this field. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:777 | Packet hash | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:823 | Before approving | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/PublicationControls.tsx:36 | Publishing remains off pending Arabic copy and Shariah review (O-13 and O-11). | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:774 | Evidence packet | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:261; Rendered/conditionally rendered: src/components/research/ResearchList.tsx:289; Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:394 | Requested by | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:636 | AI draft | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/InlineEvidenceChip.tsx:53 | Evidence item not found in packet. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:422 | Review status bar | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchNavGroup.tsx:47 | Research | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:48 | Save research settings | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:179 | Some in-universe stocks are not listed because they have no assigned coverage analyst. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:288 | Save your editorial changes before approving. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:44 | Add sector | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:460; Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:849 | Approving | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:474 | Validation and failure review | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:439 | Unsaved changes | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:451; Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:840 | Saving and approving | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:905 | Regenerating | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:207 | Search ticker or company | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:50 | Enabling the gate requires approved public copy, documented founder approval and a legal reference. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:432 | blocking issue | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:680 | Figure token syntax or packet ID is invalid. Restore tokens before saving. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ScreeningContextTable.tsx:54; Rendered/conditionally rendered: src/components/research/ScreeningContextTable.tsx:62 | Screening rule | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:275 | Only an active analyst can approve drafts. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:888 | Based on configured token ceiling | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchQueue.tsx:56 | Request refresh | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:642 | Edited version | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:212 | Search by ticker or company name | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:559 | Arabic and English remain paired; evidence references are preserved. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:626 | Needs attention | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:517 | The default screening passes again. Review the analyst view before restoring it. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:50 | Lawyer reference | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:752 | Save editorial changes | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:175 | Request research | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:699 | Cited evidence | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:47 | Unavailable in P2. Research drafts require analyst review and approval; no publication action is available. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:175; Rendered/conditionally rendered: src/components/research/ResearchQueue.tsx:56 | Submitting | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/PublicationControls.tsx:43 | Withdraw publication | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:144 | Research prompts will not go live until O13 is approved. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Private page metadata: src/app/[locale]/(private)/admin/(protected)/research/page.tsx:16; Rendered/conditionally rendered: src/components/research/ResearchQueue.tsx:36 | Research drafts | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:691 | Restore original text | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/PublicationControls.tsx:44; Rendered/conditionally rendered: src/components/research/ResearchList.tsx:83; Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:307 | Action completed. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:44 | Allowed sectors and limits | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:870 | Regenerate after inspection | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:451; Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:840 | Save and approve | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:804 | Analyst approval checklist | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:784 | Available | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:235 | Needs my review | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:488 | Warning | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchSettings.tsx:48 | Changes apply to future research requests. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:729 | Why was the draft edited? | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/RefreshPassages.tsx:42 | No passages changed. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/PublicationControls.tsx:40 | Evidence was corrected | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:488 | Blocking issue | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:223 | All states | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:536 | Confirm analyst view after screening review | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:245 | No matching drafts | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:104; Rendered/conditionally rendered: src/components/research/ResearchList.tsx:111 | Request could not be submitted. Try again. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:565 | Editing language | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:290 | Select at least one edit reason before saving. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/PublicationControls.tsx:43 | Publish approved refresh | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:652 | Editing | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchReview.tsx:294 | Fix broken figure tokens before saving. | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/ResearchList.tsx:313 | Mark abandoned and release reservation | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/research/InlineEvidenceChip.tsx:49 | Evidence details | PENDING HUMAN-AUTHORED ARABIC — P2 forbids machine translation (D-216) |  |
-
 ## Legal pages — /terms and /privacy
 
 | Key/source | Page/component rendering context | Current English source | Arabic draft — UNAPPROVED, documentation only | Approved Arabic (leave empty until approved) |
@@ -238,23 +102,5 @@ origins; unknown future navigation copy is not approved or invented.
 
 | Key/source | Page/component rendering context | Current English source | Arabic draft — UNAPPROVED, documentation only | Approved Arabic (leave empty until approved) |
 | --- | --- | --- | --- | --- |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | What may be out of date | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | Evidence cited | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | The research reached its configured review age. | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | The financial evidence changed. | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | The analyst’s view is not available for the current screening result. | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | Why this changed | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | Stock research | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | Research data as of | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | Analyst’s thesis | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
 | runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | Conflict disclosures are not recorded for this research. | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | The stored price moved beyond the configured threshold. | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | A stored screening result changed. | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | New filing evidence is available. | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | Research approved | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
 | runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41; Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:66 | AI-assisted research, reviewed by the named analyst. | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | Analysis and evidence | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | The company or coverage record changed. | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | Risks | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | Valuation context | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |
-| runtime phrase | Rendered/conditionally rendered: src/components/stock/StockResearch.tsx:41 | Methodology results referenced | PENDING HUMAN-AUTHORED ARABIC — P4 forbids machine translation (D-224) |  |

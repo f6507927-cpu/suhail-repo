@@ -7,7 +7,7 @@ import { CHECKLIST, EDIT_REASONS, type ResearchState } from "@/lib/research/cont
 import { TRANSITIONS } from "@/lib/research/workflow";
 import { formatDate, formatNumber, formatTimestamp } from "@/lib/format";
 import type { Locale } from "../accounts/types";
-import { Heading, Message, ResearchFrame, reviewText, type ResearchAction } from "./research-ui";
+import { Heading, Message, ResearchFrame, composedLabel, reviewText, type ResearchAction } from "./research-ui";
 import type { PacketChange } from "@/ai/research/changes";
 import { RefreshPassages } from "./RefreshPassages";
 import { InlineEvidenceChip } from "./InlineEvidenceChip";
@@ -123,9 +123,9 @@ function setSlot(draft: ModelDraft, slot: TextSlot, lang: "ar" | "en", value: st
 const editReasonText: Record<(typeof EDIT_REASONS)[number], string> = {
   tone: "Tone",
   accuracy: "Accuracy",
-  "too strong": "Claim is too strong",
+  "too strong": "Overstated claim",
   "missing risk": "Missing risk",
-  citation: "Citation",
+  citation: "Citation problem",
   "compliance wording": "Compliance wording",
   other: "Other",
 };
@@ -291,7 +291,7 @@ export function ResearchReview({
     }
   }
   if (hasBrokenTokens) {
-    missingApproveReasons.push(reviewText(locale, "Fix broken figure tokens before saving."));
+    missingApproveReasons.push(reviewText(locale, "Fix broken figure references before saving."));
   }
 
   const availableTransitions = TRANSITIONS[currentState].filter(
@@ -492,10 +492,10 @@ export function ResearchReview({
                         onClick={() => jumpToField(target.slotLocation!, target.lang)}
                         className="inline-flex min-h-11 items-center text-start font-medium underline underline-offset-4 hover:text-primary"
                       >
-                        {reviewText(locale, target.label)}
+                        {composedLabel(locale, target.label)}
                       </button>
                     ) : (
-                      <span className="font-medium">{reviewText(locale, target.label)}</span>
+                      <span className="font-medium">{composedLabel(locale, target.label)}</span>
                     )}
                     <span>{issue.message}</span>
                   </div>
@@ -517,8 +517,8 @@ export function ResearchReview({
             {reviewText(
               locale,
               analystViewReview.runId
-                ? "The default screening passes again. Review the analyst view before restoring it."
-                : "The analyst view remains hidden without a passing default screening result.",
+                ? "The default screening result is Likely Compliant again. Review the analyst view before restoring it."
+                : "The analyst view stays hidden unless the default screening result is Likely Compliant.",
             )}
           </p>
           {analystViewReview.runId && (
@@ -615,7 +615,7 @@ export function ResearchReview({
                   >
                     <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-medium">
                       <span className="flex flex-wrap items-center gap-2">
-                        <span>{reviewText(locale, slotLabel(slot.location))}</span>
+                        <span>{composedLabel(locale, slotLabel(slot.location))}</span>
                         {isChanged && (
                           <span className="border border-primary/50 bg-primary/10 px-2 py-0.5 text-xs">
                             {reviewText(locale, "Edited")}
@@ -663,7 +663,7 @@ export function ResearchReview({
 
                       <div className="mt-3 border border-border/70 bg-secondary/30 p-3 text-sm">
                         <p className="text-xs text-muted-foreground">
-                          {reviewText(locale, otherLang === "ar" ? "Arabic" : "English")} ({reviewText(locale, "Paired reference")})
+                          {reviewText(locale, otherLang === "ar" ? "Arabic" : "English")} ({reviewText(locale, "Read-only reference")})
                         </p>
                         <p className="mt-1 leading-7 text-foreground/90" dir={otherLang === "ar" ? "rtl" : "ltr"}>
                           {slot[otherLang]}
@@ -677,8 +677,8 @@ export function ResearchReview({
                         >
                           <span>
                             {tokenProblem.malformed || tokenProblem.unknownIds.length > 0
-                              ? reviewText(locale, "Figure token syntax or packet ID is invalid. Restore tokens before saving.")
-                              : reviewText(locale, "Original figure tokens were removed from this field.")}
+                              ? reviewText(locale, "A figure reference is broken or is not in the evidence packet. Restore it before saving.")
+                              : reviewText(locale, "Original figure references were removed from this field.")}
                           </span>
                           {ai && (
                             <button
@@ -688,7 +688,7 @@ export function ResearchReview({
                               }
                               className="min-h-11 border border-border bg-background px-3 text-xs font-medium hover:bg-secondary"
                             >
-                              {reviewText(locale, "Restore original text")}
+                              {reviewText(locale, "Restore AI draft text")}
                             </button>
                           )}
                         </div>
@@ -757,9 +757,9 @@ export function ResearchReview({
 
       {/* 2h. Code-owned screening context rendered as a read-only table */}
       <section className="mt-6 border border-border bg-card p-4 sm:p-6">
-        <h2 className="text-lg font-semibold">{reviewText(locale, "Code-owned screening context")}</h2>
+        <h2 className="text-lg font-semibold">{reviewText(locale, "Screening context")}</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          {reviewText(locale, "Read-only results generated by the screening system; these are not editable draft prose.")}
+          {reviewText(locale, "Read-only results from the screening system. They cannot be edited here.")}
         </p>
         <ScreeningContextTable
           locale={locale}
@@ -885,7 +885,7 @@ export function ResearchReview({
           <p className="mt-2 text-xs text-muted-foreground" data-estimated-tokens>
             {reviewText(locale, "Estimated token cost")}:{" "}
             <bdi dir="ltr" className="font-mono font-medium text-foreground">
-              {meta?.estimatedTokens ? `${formatNumber(meta.estimatedTokens, locale)} tokens` : reviewText(locale, "Based on configured token ceiling")}
+              {meta?.estimatedTokens ? `${formatNumber(meta.estimatedTokens, locale)} tokens` : reviewText(locale, "Up to the configured token limit")}
             </bdi>
           </p>
           <label className="mt-4 block text-sm">

@@ -225,7 +225,7 @@ export async function changeResearchGate(form: FormData): Promise<ResearchAction
     const lawyer = z.string().max(1000).parse(form.get("lawyer_reference") ?? "");
     assertGateEvidence(enabled, decision, lawyer);
     if (enabled && !PUBLIC_RESEARCH_COPY_APPROVED)
-      return { ok: false, message: "Publishing remains off pending Arabic copy and Shariah review (O-13 and O-11)." };
+      return { ok: false, message: "Publishing is off until the Arabic text, Shariah review and legal review are complete." };
     await withAdminAction(["admin"], (tx, actor) => updateResearchGate(tx, actor, enabled, decision, lawyer));
     revalidatePublic("research");
     refresh(); return { ok: true };

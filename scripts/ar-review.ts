@@ -427,6 +427,10 @@ Private P2 research rows are explicitly listed as PENDING HUMAN-AUTHORED ARABIC
 under D-216: the P2 brief forbids inventing/machine-translating Arabic UI wording.
 This is a request for human wording, not a draft proposal or approval; the
 exception is restricted to exact private research call sites, not public copy.
+D-233 (24 December 2026) is the founder's one-time exception: AI-drafted Arabic
+for the enumerated rows is applied from src/i18n/approved-arabic-research.ts and
+pinned in tests/fixtures/arabic-research-approval.json, with no native-speaker
+check yet. New research copy still needs human-authored wording.
 Neither file is imported by the application.
 
 Contexts identify rendered/conditionally rendered call sites, including

@@ -1,4 +1,5 @@
 import React from "react";
+import { researchArabic } from "../src/i18n/approved-arabic-research";
 import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { activeAdminSection, activeResearchSubLink } from "../src/lib/auth/admin-navigation";
@@ -52,8 +53,8 @@ describe("research side navigation helpers and component", () => {
     const editorHtml = renderToStaticMarkup(
       <ResearchNavGroup locale="ar" role="editor" currentPath="/admin/research/queue" inReviewCount={0} variant="mobile" />,
     );
-    expect(editorHtml).toContain("Drafts");
-    expect(editorHtml).toContain("Refresh queue");
+    expect(editorHtml).toContain(researchArabic.Drafts);
+    expect(editorHtml).toContain(researchArabic["Refresh queue"]);
     expect(editorHtml).not.toContain("/admin/research/settings");
     expect(editorHtml).toContain('href="/admin/research/queue" aria-current="page"');
   });

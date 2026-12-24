@@ -14,10 +14,10 @@ export interface ScreeningContextTableProps {
 
 function statusDisplay(status: string) {
   const labels: Record<string, string> = {
-    passes_selected_methodology: "Passes",
-    requires_review: "Requires review",
-    fails_selected_methodology: "Fails",
-    insufficient_data: "Insufficient data",
+    passes_selected_methodology: "Likely Compliant",
+    requires_review: "Requires Review",
+    fails_selected_methodology: "Likely Non-Compliant",
+    insufficient_data: "Insufficient Data",
   };
   return labels[status] ?? status;
 }

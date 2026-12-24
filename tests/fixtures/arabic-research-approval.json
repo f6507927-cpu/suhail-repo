@@ -1,0 +1,1106 @@
+{
+  "decision": "D-233",
+  "accepted": "2026-12-24",
+  "drafted_by": "Claude (AI)",
+  "native_speaker_check": false,
+  "rows": [
+    {
+      "row": 1,
+      "source": "Evidence details",
+      "applied": "تفاصيل الدليل"
+    },
+    {
+      "row": 2,
+      "source": "Evidence item not found in packet.",
+      "applied": "لم نجد هذا الدليل في الحزمة."
+    },
+    {
+      "row": 3,
+      "source": "Adjust your search or filters to view other drafts.",
+      "applied": "عدّل البحث أو عوامل التصفية لعرض مسودات أخرى."
+    },
+    {
+      "row": 4,
+      "source": "Age",
+      "applied": "العمر"
+    },
+    {
+      "row": 5,
+      "source": "Needs my review",
+      "applied": "بانتظار مراجعتي"
+    },
+    {
+      "row": 6,
+      "source": "No matching drafts",
+      "applied": "لا توجد مسودات مطابقة"
+    },
+    {
+      "row": 7,
+      "source": "Search by ticker or company name",
+      "applied": "ابحث برمز السهم أو اسم الشركة"
+    },
+    {
+      "row": 8,
+      "source": "Search ticker or company",
+      "applied": "البحث عن رمز أو شركة"
+    },
+    {
+      "row": 9,
+      "source": "Some stocks are not listed because they have no assigned coverage analyst.",
+      "applied": "لا تظهر بعض الأسهم في القائمة لأنها بلا محلل مكلّف بتغطيتها.",
+      "previous_source": "Some in-universe stocks are not listed because they have no assigned coverage analyst."
+    },
+    {
+      "row": 10,
+      "source": "Requested by",
+      "applied": "مقدّم الطلب"
+    },
+    {
+      "row": 11,
+      "source": "in review",
+      "applied": "قيد المراجعة"
+    },
+    {
+      "row": 12,
+      "source": "Research",
+      "applied": "الأبحاث"
+    },
+    {
+      "row": 13,
+      "source": "Up to the configured token limit",
+      "applied": "حتى الحد المحدد لوحدات المعالجة (tokens)",
+      "previous_source": "Based on configured token ceiling"
+    },
+    {
+      "row": 14,
+      "source": "Before approving",
+      "applied": "قبل الموافقة"
+    },
+    {
+      "row": 15,
+      "source": "Blocking issues remain",
+      "applied": "ما زالت هناك مشكلات مانعة"
+    },
+    {
+      "row": 16,
+      "source": "Draft ID",
+      "applied": "معرّف المسودة"
+    },
+    {
+      "row": 17,
+      "source": "Draft metadata",
+      "applied": "بيانات المسودة"
+    },
+    {
+      "row": 18,
+      "source": "Draft must be in review before approval.",
+      "applied": "يجب أن تكون المسودة قيد المراجعة قبل الموافقة عليها."
+    },
+    {
+      "row": 19,
+      "source": "Edited",
+      "applied": "معدّل"
+    },
+    {
+      "row": 20,
+      "source": "Editing",
+      "applied": "للتحرير"
+    },
+    {
+      "row": 21,
+      "source": "Editing language",
+      "applied": "لغة التحرير"
+    },
+    {
+      "row": 22,
+      "source": "Estimated token cost",
+      "applied": "الاستهلاك التقديري لوحدات المعالجة (tokens)"
+    },
+    {
+      "row": 23,
+      "source": "Evidence packet date",
+      "applied": "تاريخ حزمة الأدلة"
+    },
+    {
+      "row": 24,
+      "source": "A figure reference is broken or is not in the evidence packet. Restore it before saving.",
+      "applied": "أحد مراجع الأرقام تالف أو غير موجود في حزمة الأدلة. استعده قبل الحفظ.",
+      "previous_source": "Figure token syntax or packet ID is invalid. Restore tokens before saving."
+    },
+    {
+      "row": 25,
+      "source": "Fix broken figure references before saving.",
+      "applied": "أصلح مراجع الأرقام التالفة قبل الحفظ.",
+      "previous_source": "Fix broken figure tokens before saving."
+    },
+    {
+      "row": 26,
+      "source": "Model",
+      "applied": "النموذج"
+    },
+    {
+      "row": 27,
+      "source": "Needs attention",
+      "applied": "يحتاج إلى انتباه"
+    },
+    {
+      "row": 28,
+      "source": "Only an active analyst can approve drafts.",
+      "applied": "لا يوافق على المسودات إلا محلل نشط."
+    },
+    {
+      "row": 29,
+      "source": "Original figure references were removed from this field.",
+      "applied": "أُزيلت مراجع أرقام أصلية من هذا الحقل.",
+      "previous_source": "Original figure tokens were removed from this field."
+    },
+    {
+      "row": 30,
+      "source": "Read-only reference",
+      "applied": "مرجع للقراءة فقط",
+      "previous_source": "Paired reference"
+    },
+    {
+      "row": 31,
+      "source": "Restore AI draft text",
+      "applied": "استعادة نص مسودة الذكاء الاصطناعي",
+      "previous_source": "Restore original text"
+    },
+    {
+      "row": 32,
+      "source": "Review status bar",
+      "applied": "شريط حالة المراجعة"
+    },
+    {
+      "row": 33,
+      "source": "Save and approve",
+      "applied": "حفظ وموافقة"
+    },
+    {
+      "row": 34,
+      "source": "Save your editorial changes before approving.",
+      "applied": "احفظ تعديلاتك التحريرية قبل الموافقة."
+    },
+    {
+      "row": 35,
+      "source": "Saving and approving",
+      "applied": "جارٍ الحفظ والموافقة"
+    },
+    {
+      "row": 36,
+      "source": "Select at least one edit reason before saving.",
+      "applied": "اختر سبباً واحداً على الأقل للتعديل قبل الحفظ."
+    },
+    {
+      "row": 37,
+      "source": "Unsaved changes",
+      "applied": "تغييرات غير محفوظة"
+    },
+    {
+      "row": 38,
+      "source": "Unticked checklist items",
+      "applied": "بنود غير محددة في قائمة التحقق"
+    },
+    {
+      "row": 39,
+      "source": "All recorded screening rules passed with no additional issues.",
+      "applied": "اجتاز السهم جميع قواعد الفحص المسجلة دون ملاحظات إضافية."
+    },
+    {
+      "row": 40,
+      "source": "No screening context recorded in this packet.",
+      "applied": "لا توجد نتائج فحص مسجلة في هذه الحزمة."
+    },
+    {
+      "row": 41,
+      "source": "Rule",
+      "applied": "القاعدة"
+    },
+    {
+      "row": 42,
+      "source": "Screening rule",
+      "applied": "قاعدة الفحص"
+    },
+    {
+      "row": 43,
+      "source": "Choose a withdrawal reason",
+      "applied": "اختر سبب السحب"
+    },
+    {
+      "row": 44,
+      "source": "Editorial decision",
+      "applied": "قرار تحريري",
+      "previous_source": "Editorial withdrawal"
+    },
+    {
+      "row": 45,
+      "source": "Evidence was corrected",
+      "applied": "صُحّحت الأدلة"
+    },
+    {
+      "row": 46,
+      "source": "Publish approved refresh",
+      "applied": "نشر التحديث الموافَق عليه"
+    },
+    {
+      "row": 47,
+      "source": "Publish approved research",
+      "applied": "نشر البحث الموافَق عليه"
+    },
+    {
+      "row": 48,
+      "source": "Publishing is off until the Arabic text, Shariah review and legal review are complete.",
+      "applied": "النشر متوقف حتى يكتمل النص العربي والمراجعة الشرعية والمراجعة القانونية.",
+      "previous_source": "Publishing remains off pending Arabic copy and Shariah review (O-13 and O-11)."
+    },
+    {
+      "row": 49,
+      "source": "Research is no longer current",
+      "applied": "لم يعد البحث محدّثاً"
+    },
+    {
+      "row": 50,
+      "source": "Withdraw publication",
+      "applied": "سحب البحث المنشور"
+    },
+    {
+      "row": 51,
+      "source": "Withdrawal reason",
+      "applied": "سبب السحب"
+    },
+    {
+      "row": 52,
+      "source": "Research publication",
+      "applied": "نشر البحث"
+    },
+    {
+      "row": 53,
+      "source": "Action could not be completed.",
+      "applied": "تعذّر إكمال الإجراء."
+    },
+    {
+      "row": 54,
+      "source": "Action completed.",
+      "applied": "اكتمل الإجراء."
+    },
+    {
+      "row": 55,
+      "source": "Changed evidence",
+      "applied": "الأدلة التي تغيّرت"
+    },
+    {
+      "row": 56,
+      "source": "Changed passages",
+      "applied": "المقاطع التي تغيّرت"
+    },
+    {
+      "row": 57,
+      "source": "Compared with the last approved draft. Full-text validation still applies.",
+      "applied": "مقارنةً بآخر مسودة تمت الموافقة عليها. ويبقى التحقق من النص الكامل مطلوباً."
+    },
+    {
+      "row": 58,
+      "source": "No passages changed.",
+      "applied": "لم يتغيّر أي مقطع."
+    },
+    {
+      "row": 59,
+      "source": "Packet changes",
+      "applied": "تغييرات الحزمة"
+    },
+    {
+      "row": 62,
+      "source": "Research drafts and controls",
+      "applied": "مسودات الأبحاث وإدارتها"
+    },
+    {
+      "row": 63,
+      "source": "All states",
+      "applied": "كل الحالات"
+    },
+    {
+      "row": 64,
+      "source": "Blocking checks remain visible until resolved.",
+      "applied": "تبقى المشكلات المانعة ظاهرة حتى تُحل."
+    },
+    {
+      "row": 65,
+      "source": "Choose a covered security",
+      "applied": "اختر سهماً مشمولاً بالتغطية"
+    },
+    {
+      "row": 66,
+      "source": "Choose a covered security above to begin an evidence-led review.",
+      "applied": "اختر سهماً مشمولاً بالتغطية من الأعلى لبدء مراجعة تستند إلى الأدلة."
+    },
+    {
+      "row": 67,
+      "source": "Draft queue",
+      "applied": "قائمة المسودات"
+    },
+    {
+      "row": 68,
+      "source": "Filter by state",
+      "applied": "تصفية حسب الحالة"
+    },
+    {
+      "row": 69,
+      "source": "What should the draft focus on?",
+      "applied": "علامَ يجب أن تركّز المسودة؟",
+      "previous_source": "Focus for the analyst"
+    },
+    {
+      "row": 70,
+      "source": "Mark as abandoned and release reserved tokens",
+      "applied": "إنهاء الطلب المتروك وتحرير وحدات المعالجة المحجوزة",
+      "previous_source": "Mark abandoned and release reservation"
+    },
+    {
+      "row": 71,
+      "source": "No research drafts yet",
+      "applied": "لا توجد مسودات أبحاث بعد"
+    },
+    {
+      "row": 72,
+      "source": "Optional guidance",
+      "applied": "توجيهات اختيارية"
+    },
+    {
+      "row": 73,
+      "source": "Request could not be submitted. Try again.",
+      "applied": "تعذّر إرسال الطلب. حاول مرة أخرى."
+    },
+    {
+      "row": 74,
+      "source": "Request research",
+      "applied": "طلب بحث"
+    },
+    {
+      "row": 75,
+      "source": "Research drafts cannot be generated until the research prompt is approved.",
+      "applied": "لا يمكن إنشاء مسودات الأبحاث قبل الموافقة على تعليمات النموذج.",
+      "previous_source": "Research prompts will not go live until O13 is approved."
+    },
+    {
+      "row": 76,
+      "source": "Inspect draft",
+      "applied": "الاطلاع على المسودة"
+    },
+    {
+      "row": 77,
+      "source": "Research request submitted.",
+      "applied": "أُرسل طلب البحث."
+    },
+    {
+      "row": 78,
+      "source": "Submitting",
+      "applied": "جارٍ الإرسال"
+    },
+    {
+      "row": 79,
+      "source": "Research refresh queue",
+      "applied": "قائمة تحديث الأبحاث"
+    },
+    {
+      "row": 80,
+      "source": "Research settings",
+      "applied": "إعدادات الأبحاث"
+    },
+    {
+      "row": 81,
+      "source": "An active analyst profile is required to request a refresh.",
+      "applied": "يتطلب طلب التحديث ملفاً تعريفياً نشطاً للمحلل."
+    },
+    {
+      "row": 82,
+      "source": "No outdated research drafts.",
+      "applied": "لا توجد مسودات أبحاث قديمة."
+    },
+    {
+      "row": 83,
+      "source": "Refresh in progress",
+      "applied": "التحديث جارٍ"
+    },
+    {
+      "row": 84,
+      "source": "Request refresh",
+      "applied": "طلب تحديث"
+    },
+    {
+      "row": 85,
+      "source": "Analyst view needs review",
+      "applied": "رأي المحلل يحتاج إلى مراجعة"
+    },
+    {
+      "row": 86,
+      "source": "Research drafts",
+      "applied": "مسودات الأبحاث"
+    },
+    {
+      "row": 87,
+      "source": "AI draft",
+      "applied": "مسودة الذكاء الاصطناعي"
+    },
+    {
+      "row": 88,
+      "source": "All six answers are required to approve. Approval never publishes.",
+      "applied": "يلزم تأكيد البنود الستة كلها للموافقة. ولا تؤدي الموافقة إلى نشر البحث."
+    },
+    {
+      "row": 89,
+      "source": "Analyst approval checklist",
+      "applied": "قائمة تحقق المحلل قبل الموافقة"
+    },
+    {
+      "row": 90,
+      "source": "Approve draft",
+      "applied": "الموافقة على المسودة"
+    },
+    {
+      "row": 91,
+      "source": "Approving",
+      "applied": "جارٍ تسجيل الموافقة"
+    },
+    {
+      "row": 92,
+      "source": "Arabic and English remain paired; evidence references are preserved.",
+      "applied": "يبقى النصان العربي والإنجليزي مرتبطين، وتبقى مراجع الأدلة محفوظة."
+    },
+    {
+      "row": 93,
+      "source": "Available",
+      "applied": "متوفر"
+    },
+    {
+      "row": 94,
+      "source": "blocking issue",
+      "applied": "مشكلة مانعة"
+    },
+    {
+      "row": 95,
+      "source": "Blocking issue",
+      "applied": "مشكلة مانعة"
+    },
+    {
+      "row": 96,
+      "source": "blocking issues",
+      "applied": "مشكلات مانعة"
+    },
+    {
+      "row": 97,
+      "source": "changed fields",
+      "applied": "حقول معدّلة"
+    },
+    {
+      "row": 98,
+      "source": "Cited evidence",
+      "applied": "الأدلة المستشهد بها"
+    },
+    {
+      "row": 99,
+      "source": "Screening context",
+      "applied": "نتائج الفحص وسياقها",
+      "previous_source": "Code-owned screening context"
+    },
+    {
+      "row": 100,
+      "source": "Confirm analyst view after screening review",
+      "applied": "تأكيد رأي المحلل بعد مراجعة الفحص"
+    },
+    {
+      "row": 101,
+      "source": "Edited version",
+      "applied": "النص المعدّل"
+    },
+    {
+      "row": 102,
+      "source": "Evidence packet",
+      "applied": "حزمة الأدلة"
+    },
+    {
+      "row": 103,
+      "source": "Field-by-field editorial review",
+      "applied": "مراجعة التحرير حقلاً حقلاً"
+    },
+    {
+      "row": 104,
+      "source": "No generated text is available. Inspect the failure details before retrying.",
+      "applied": "لا يوجد نص مُنشأ. راجع تفاصيل التعذّر قبل إعادة المحاولة."
+    },
+    {
+      "row": 105,
+      "source": "Packet hash",
+      "applied": "بصمة حزمة الأدلة"
+    },
+    {
+      "row": 106,
+      "source": "Read-only results from the screening system. They cannot be edited here.",
+      "applied": "هذه النتائج ينتجها نظام الفحص وحده. للقراءة فقط، ولا تُعدَّل هنا.",
+      "previous_source": "Read-only results generated by the screening system; these are not editable draft prose."
+    },
+    {
+      "row": 107,
+      "source": "Regenerate after inspection",
+      "applied": "إعادة الإنشاء بعد الاطلاع"
+    },
+    {
+      "row": 108,
+      "source": "Regenerate draft",
+      "applied": "إعادة إنشاء المسودة"
+    },
+    {
+      "row": 109,
+      "source": "Regenerating",
+      "applied": "جارٍ إعادة الإنشاء"
+    },
+    {
+      "row": 110,
+      "source": "Regeneration guidance",
+      "applied": "توجيهات إعادة الإنشاء"
+    },
+    {
+      "row": 111,
+      "source": "Risk coverage",
+      "applied": "المخاطر المشمولة"
+    },
+    {
+      "row": 112,
+      "source": "Save editorial changes",
+      "applied": "حفظ التعديلات التحريرية"
+    },
+    {
+      "row": 113,
+      "source": "The analyst view stays hidden unless the default screening result is Likely Compliant.",
+      "applied": "يبقى رأي المحلل مخفياً ما لم تكن نتيجة الفحص الافتراضي «متوافق على الأرجح».",
+      "previous_source": "The analyst view remains hidden without a passing default screening result."
+    },
+    {
+      "row": 114,
+      "source": "The default screening result is Likely Compliant again. Review the analyst view before restoring it.",
+      "applied": "عادت نتيجة الفحص الافتراضي إلى «متوافق على الأرجح». راجع رأي المحلل قبل إعادة إظهاره.",
+      "previous_source": "The default screening passes again. Review the analyst view before restoring it."
+    },
+    {
+      "row": 115,
+      "source": "Use only after reviewing why the prior output failed or needs correction.",
+      "applied": "لا تستخدمها إلا بعد مراجعة سبب تعذّر النص السابق أو حاجته إلى تصحيح."
+    },
+    {
+      "row": 116,
+      "source": "Validation and failure review",
+      "applied": "مراجعة نتائج التحقق وأسباب التعذّر"
+    },
+    {
+      "row": 117,
+      "source": "Warning",
+      "applied": "تنبيه"
+    },
+    {
+      "row": 118,
+      "source": "Why was the draft edited?",
+      "applied": "لماذا عُدّلت المسودة؟"
+    },
+    {
+      "row": 119,
+      "source": "Leave the limit blank to use only the overall stock maximum.",
+      "applied": "اترك الحد فارغاً للاكتفاء بالحد الأقصى العام لعدد الأسهم.",
+      "previous_source": "A blank limit allows the configured active-stock cap to apply."
+    },
+    {
+      "row": 120,
+      "source": "Add sector",
+      "applied": "إضافة قطاع"
+    },
+    {
+      "row": 121,
+      "source": "Allowed sectors and limits",
+      "applied": "القطاعات المسموح بها وحدودها"
+    },
+    {
+      "row": 122,
+      "source": "Changes apply to future research requests.",
+      "applied": "تسري التغييرات على طلبات الأبحاث القادمة."
+    },
+    {
+      "row": 123,
+      "source": "Enable AI research publishing",
+      "applied": "تفعيل نشر الأبحاث المُعدّة بمساعدة الذكاء الاصطناعي"
+    },
+    {
+      "row": 124,
+      "source": "Enable publication gate",
+      "applied": "فتح بوابة النشر"
+    },
+    {
+      "row": 125,
+      "source": "Enabling the gate requires approved public text, a founder decision ID and a lawyer reference.",
+      "applied": "يتطلب فتح البوابة نصاً عاماً تمت الموافقة عليه، ورقم قرار المؤسس، ومرجع المحامي.",
+      "previous_source": "Enabling the gate requires approved public copy, documented founder approval and a legal reference."
+    },
+    {
+      "row": 126,
+      "source": "Founder decision ID",
+      "applied": "رقم قرار المؤسس"
+    },
+    {
+      "row": 127,
+      "source": "Lawyer reference",
+      "applied": "مرجع المحامي"
+    },
+    {
+      "row": 128,
+      "source": "No separate limit",
+      "applied": "لا يوجد حد خاص"
+    },
+    {
+      "row": 129,
+      "source": "Publication gate",
+      "applied": "بوابة النشر"
+    },
+    {
+      "row": 130,
+      "source": "Research scope and evidence limits",
+      "applied": "نطاق الأبحاث وحدود الأدلة"
+    },
+    {
+      "row": 131,
+      "source": "Save gate decision",
+      "applied": "حفظ قرار البوابة"
+    },
+    {
+      "row": 132,
+      "source": "Save research settings",
+      "applied": "حفظ إعدادات الأبحاث"
+    },
+    {
+      "row": 133,
+      "source": "Sector name",
+      "applied": "اسم القطاع"
+    },
+    {
+      "row": 134,
+      "source": "Sector stock limit",
+      "applied": "حد عدد الأسهم في القطاع"
+    },
+    {
+      "row": 135,
+      "source": "The gate is off by default. Turning it on does not publish any draft.",
+      "applied": "البوابة مغلقة افتراضياً. فتحها لا ينشر أي مسودة.",
+      "previous_source": "The gate is off by default. This setting cannot publish drafts."
+    },
+    {
+      "row": 136,
+      "source": "Publishing is controlled by the publication gate below. Drafts still need analyst review and approval.",
+      "applied": "تتحكم بوابة النشر أدناه في النشر. وتبقى المسودات بحاجة إلى مراجعة المحلل وموافقته.",
+      "previous_source": "Unavailable in P2. Research drafts require analyst review and approval; no publication action is available."
+    },
+    {
+      "row": 137,
+      "source": "The stock’s screening was updated.",
+      "applied": "حدّثنا فحص السهم.",
+      "previous_source": "A stored screening result changed."
+    },
+    {
+      "row": 139,
+      "source": "Analysis and evidence",
+      "applied": "التحليل والأدلة"
+    },
+    {
+      "row": 140,
+      "source": "Analyst’s view",
+      "applied": "رأي المحلل",
+      "previous_source": "Analyst’s thesis"
+    },
+    {
+      "row": 142,
+      "source": "Evidence cited",
+      "applied": "الأدلة التي استندنا إليها"
+    },
+    {
+      "row": 143,
+      "source": "Screening results by methodology",
+      "applied": "النتيجة وفق كل منهجية",
+      "previous_source": "Methodology results referenced"
+    },
+    {
+      "row": 144,
+      "source": "New filing data is available.",
+      "applied": "توفرت بيانات جديدة من إفصاحات الشركة.",
+      "previous_source": "New filing evidence is available."
+    },
+    {
+      "row": 145,
+      "source": "Research approved",
+      "applied": "تاريخ الموافقة على البحث"
+    },
+    {
+      "row": 146,
+      "source": "Research data as of",
+      "applied": "بيانات البحث حتى"
+    },
+    {
+      "row": 147,
+      "source": "Risks",
+      "applied": "المخاطر"
+    },
+    {
+      "row": 148,
+      "source": "Stock research",
+      "applied": "أبحاث السهم"
+    },
+    {
+      "row": 149,
+      "source": "The analyst’s view is not available for the current screening result.",
+      "applied": "لا نعرض رأي المحلل مع نتيجة الفحص الحالية."
+    },
+    {
+      "row": 150,
+      "source": "Company or coverage details changed.",
+      "applied": "تغيّرت بيانات الشركة أو التغطية.",
+      "previous_source": "The company or coverage record changed."
+    },
+    {
+      "row": 151,
+      "source": "The financial evidence changed.",
+      "applied": "تغيّرت الأدلة المالية التي يستند إليها البحث."
+    },
+    {
+      "row": 152,
+      "source": "This research has reached its review date.",
+      "applied": "حان موعد مراجعة هذا البحث.",
+      "previous_source": "The research reached its configured review age."
+    },
+    {
+      "row": 153,
+      "source": "The share price moved more than our review limit.",
+      "applied": "تحرّك سعر السهم بأكثر من الحد الذي نراجع عنده البحث.",
+      "previous_source": "The stored price moved beyond the configured threshold."
+    },
+    {
+      "row": 154,
+      "source": "Valuation context",
+      "applied": "سياق التقييم"
+    },
+    {
+      "row": 155,
+      "source": "Why this may be out of date",
+      "applied": "لماذا قد يحتاج هذا البحث إلى تحديث",
+      "previous_source": "What may be out of date"
+    },
+    {
+      "row": 156,
+      "source": "Why this changed",
+      "applied": "لماذا حدّثنا البحث"
+    },
+    {
+      "row": 157,
+      "source": "Review research",
+      "applied": "مراجعة البحث"
+    },
+    {
+      "row": 158,
+      "source": "Generation failed",
+      "applied": "تعذّر الإنشاء"
+    },
+    {
+      "row": 159,
+      "source": "In review",
+      "applied": "قيد المراجعة"
+    },
+    {
+      "row": 160,
+      "source": "Changes requested",
+      "applied": "مطلوب تعديلات"
+    },
+    {
+      "row": 161,
+      "source": "Rejected",
+      "applied": "مرفوض"
+    },
+    {
+      "row": 162,
+      "source": "Published",
+      "applied": "منشور"
+    },
+    {
+      "row": 163,
+      "source": "Updated",
+      "applied": "محدّث"
+    },
+    {
+      "row": 164,
+      "source": "Withdrawn",
+      "applied": "مسحوب"
+    },
+    {
+      "row": 165,
+      "source": "Research draft",
+      "applied": "مسودة بحث"
+    },
+    {
+      "row": 166,
+      "source": "Request an evidence packet, then inspect failures and validation before review.",
+      "applied": "اطلب حزمة أدلة، ثم اطّلع على حالات التعذّر ونتائج التحقق قبل بدء المراجعة."
+    },
+    {
+      "row": 167,
+      "source": "Drafts",
+      "applied": "المسودات"
+    },
+    {
+      "row": 168,
+      "source": "Refresh queue",
+      "applied": "قائمة التحديث"
+    },
+    {
+      "row": 169,
+      "source": "New filing",
+      "applied": "إفصاح جديد"
+    },
+    {
+      "row": 170,
+      "source": "Screening updated",
+      "applied": "حُدّث الفحص",
+      "previous_source": "Screening changed"
+    },
+    {
+      "row": 171,
+      "source": "Price moved",
+      "applied": "تحرّك السعر"
+    },
+    {
+      "row": 172,
+      "source": "Approval out of date",
+      "applied": "الموافقة قديمة",
+      "previous_source": "Approval aged"
+    },
+    {
+      "row": 173,
+      "source": "See what changed since approval and request a refresh only when needed.",
+      "applied": "اطّلع على ما تغيّر منذ الموافقة، ولا تطلب تحديثاً إلا عند الحاجة."
+    },
+    {
+      "row": 174,
+      "source": "Tone",
+      "applied": "النبرة"
+    },
+    {
+      "row": 175,
+      "source": "Accuracy",
+      "applied": "الدقة"
+    },
+    {
+      "row": 176,
+      "source": "Overstated claim",
+      "applied": "ادعاء مبالغ فيه",
+      "previous_source": "Claim is too strong"
+    },
+    {
+      "row": 177,
+      "source": "Missing risk",
+      "applied": "خطر لم يُذكر"
+    },
+    {
+      "row": 178,
+      "source": "Citation problem",
+      "applied": "مشكلة في الاستشهاد",
+      "previous_source": "Citation"
+    },
+    {
+      "row": 179,
+      "source": "Compliance wording",
+      "applied": "صياغة الامتثال"
+    },
+    {
+      "row": 180,
+      "source": "Other",
+      "applied": "سبب آخر"
+    },
+    {
+      "row": 181,
+      "source": "I checked the figures against the evidence packet",
+      "applied": "راجعتُ الأرقام وطابقتها مع حزمة الأدلة"
+    },
+    {
+      "row": 182,
+      "source": "The material risks are adequately represented",
+      "applied": "المخاطر الجوهرية معروضة بشكل كافٍ"
+    },
+    {
+      "row": 183,
+      "source": "The wording meets compliance requirements",
+      "applied": "الصياغة تستوفي متطلبات الامتثال"
+    },
+    {
+      "row": 184,
+      "source": "The screening context is correct",
+      "applied": "نتائج الفحص وسياقها معروضة بشكل صحيح"
+    },
+    {
+      "row": 185,
+      "source": "The required disclosure is present",
+      "applied": "الإفصاح المطلوب موجود"
+    },
+    {
+      "row": 186,
+      "source": "I confirm this analyst view",
+      "applied": "أؤكد رأي المحلل كما ورد هنا"
+    },
+    {
+      "row": 187,
+      "source": "Inspect research draft",
+      "applied": "الاطلاع على مسودة البحث"
+    },
+    {
+      "row": 188,
+      "source": "Review blocking checks, compare every edited statement with the model draft, and verify sources before deciding.",
+      "applied": "راجع المشكلات المانعة، وقارن كل عبارة معدّلة بمسودة النموذج، وتحقق من المصادر قبل اتخاذ القرار."
+    },
+    {
+      "row": 189,
+      "source": "Move to review",
+      "applied": "نقل إلى المراجعة"
+    },
+    {
+      "row": 190,
+      "source": "Request changes",
+      "applied": "طلب تعديلات"
+    },
+    {
+      "row": 191,
+      "source": "Mark edited",
+      "applied": "تحديد كمعدّل"
+    },
+    {
+      "row": 192,
+      "source": "Reject draft",
+      "applied": "رفض المسودة"
+    },
+    {
+      "row": 193,
+      "source": "Monthly token budget",
+      "applied": "الحد الشهري لوحدات المعالجة (tokens)"
+    },
+    {
+      "row": 194,
+      "source": "Maximum active research stocks",
+      "applied": "الحد الأقصى للأسهم ذات الأبحاث النشطة"
+    },
+    {
+      "row": 195,
+      "source": "Maximum evidence packet age (days)",
+      "applied": "الحد الأقصى لعمر حزمة الأدلة (بالأيام)"
+    },
+    {
+      "row": 196,
+      "source": "Maximum financial data age (days)",
+      "applied": "الحد الأقصى لعمر البيانات المالية (بالأيام)"
+    },
+    {
+      "row": 197,
+      "source": "Price move threshold (%)",
+      "applied": "حد تحرّك السعر (%)"
+    },
+    {
+      "row": 198,
+      "source": "Publication age limit (days)",
+      "applied": "الحد الأقصى لعمر البحث المنشور (بالأيام)"
+    },
+    {
+      "row": 199,
+      "source": "Set evidence freshness, operating limits, and permitted sectors.",
+      "applied": "حدّد مدى حداثة الأدلة، وحدود التشغيل، والقطاعات المسموح بها."
+    },
+    {
+      "row": 200,
+      "source": "Likely Compliant",
+      "applied": "متوافق على الأرجح",
+      "previous_source": "Passes"
+    },
+    {
+      "row": 201,
+      "source": "Requires Review",
+      "applied": "يحتاج إلى مراجعة",
+      "previous_source": "Requires review"
+    },
+    {
+      "row": 202,
+      "source": "Likely Non-Compliant",
+      "applied": "غير متوافق على الأرجح",
+      "previous_source": "Fails"
+    },
+    {
+      "row": 203,
+      "source": "Insufficient Data",
+      "applied": "بيانات غير كافية",
+      "previous_source": "Insufficient data"
+    },
+    {
+      "row": 204,
+      "source": "Draft title",
+      "applied": "عنوان المسودة"
+    },
+    {
+      "row": 205,
+      "source": "Summary",
+      "applied": "الملخص"
+    },
+    {
+      "row": 206,
+      "source": "Business overview",
+      "applied": "نبذة عن أعمال الشركة"
+    },
+    {
+      "row": 207,
+      "source": "Financial highlights",
+      "applied": "أبرز البيانات المالية"
+    },
+    {
+      "row": 208,
+      "source": "Strengths",
+      "applied": "نقاط القوة"
+    },
+    {
+      "row": 209,
+      "source": "Valuation context",
+      "applied": "سياق التقييم",
+      "previous_source": "Valuation discussion"
+    },
+    {
+      "row": 210,
+      "source": "What could change this view",
+      "applied": "ما الذي قد يغيّر هذا الرأي"
+    },
+    {
+      "row": 211,
+      "source": "Questions for the analyst",
+      "applied": "أسئلة للمحلل"
+    },
+    {
+      "row": 212,
+      "source": "Data limitations",
+      "applied": "حدود البيانات وما لا نعرفه"
+    },
+    {
+      "row": 213,
+      "source": "Analyst view reasons",
+      "applied": "أسباب رأي المحلل"
+    },
+    {
+      "row": 214,
+      "source": "Short summary point",
+      "applied": "نقطة من الملخص القصير"
+    },
+    {
+      "row": 215,
+      "source": "Draft text",
+      "applied": "نص المسودة"
+    },
+    {
+      "row": 216,
+      "source": "Research settings are unavailable. Contact the site administrator.",
+      "applied": "إعدادات الأبحاث غير متاحة. تواصل مع مسؤول الموقع.",
+      "previous_source": "Research settings unavailable; migration 0023 must be applied by the operator"
+    }
+  ]
+}
