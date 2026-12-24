@@ -34,8 +34,8 @@ export interface ResearchListProps {
 
 function researchStateLabel(state: string) {
   const labels: Record<string, string> = {
-    requested: "Requested",
-    generated: "Generated",
+    requested: "Draft requested",
+    generated: "Draft generated",
     failed: "Generation failed",
     in_review: "In review",
     changes_requested: "Changes requested",

@@ -211,4 +211,8 @@ export const researchArabic: Readonly<Record<string, string>> = {
   "Short summary point": "نقطة من الملخص القصير",
   "Draft text": "نص المسودة",
   "Research settings are unavailable. Contact the site administrator.": "إعدادات الأبحاث غير متاحة. تواصل مع مسؤول الموقع.",
+  // Distinct draft states: "Requested" and "Generated" belong to other pages.
+  // Added after the accepted rows; not yet confirmed by the founder.
+  "Draft requested": "طُلبت المسودة",
+  "Draft generated": "أُنشئت المسودة",
 };

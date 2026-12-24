@@ -14,13 +14,18 @@ describe("D-233 interface wording accepted by the founder", () => {
       expect(reviewText("en", source)).toBe(source);
     }
   });
+  it("gives the draft states their own Arabic, apart from the same words on other pages", () => {
+    for (const { source, applied } of approval.additions_not_yet_confirmed) expect(reviewText("ar", source)).toBe(applied);
+    expect(reviewText("ar", "Requested")).toBe("سجّلنا طلبك");
+    expect(reviewText("ar", "Generated")).toBe("تاريخ الإنشاء");
+  });
   it("translates numbered field labels part by part", () => {
     expect(composedLabel("ar", "Risks · 1 · Arabic")).toBe(`${reviewText("ar", "Risks")} · 1 · ${reviewText("ar", "Arabic")}`);
     expect(composedLabel("ar", "Risks · 1")).not.toContain("Risks");
     expect(composedLabel("en", "Risks · 1 · Arabic")).toBe("Risks · 1 · Arabic");
   });
-  it("adds only the accepted rows", () => {
-    const accepted = new Set(approval.rows.map(row => row.source));
+  it("adds only the accepted rows and the listed additions", () => {
+    const accepted = new Set([...approval.rows, ...approval.additions_not_yet_confirmed].map(row => row.source));
     expect(Object.keys(researchArabic).filter(source => !accepted.has(source))).toEqual([]);
   });
   it("leaves the lawyer rows untranslated and the publication gate closed", () => {

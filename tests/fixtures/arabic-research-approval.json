@@ -1102,5 +1102,15 @@
       "applied": "إعدادات الأبحاث غير متاحة. تواصل مع مسؤول الموقع.",
       "previous_source": "Research settings unavailable; migration 0023 must be applied by the operator"
     }
+  ],
+  "additions_not_yet_confirmed": [
+    {
+      "source": "Draft requested",
+      "applied": "طُلبت المسودة"
+    },
+    {
+      "source": "Draft generated",
+      "applied": "أُنشئت المسودة"
+    }
   ]
 }

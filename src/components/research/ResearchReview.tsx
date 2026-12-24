@@ -141,8 +141,8 @@ const checklistText: Record<(typeof CHECKLIST)[number], string> = {
 
 function stateLabel(state: ResearchState) {
   const labels: Record<ResearchState, string> = {
-    requested: "Requested",
-    generated: "Generated",
+    requested: "Draft requested",
+    generated: "Draft generated",
     failed: "Generation failed",
     in_review: "In review",
     changes_requested: "Changes requested",
@@ -931,7 +931,7 @@ function modelOnlyFromModel(draft: ModelDraft): ModelDraft {
 
 function transitionLabel(state: ResearchState) {
   const labels: Partial<Record<ResearchState, string>> = {
-    generated: "Generated",
+    generated: "Draft generated",
     failed: "Failed",
     in_review: "Move to review",
     changes_requested: "Request changes",
