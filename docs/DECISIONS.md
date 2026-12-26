@@ -1,5 +1,11 @@
 # Suhail — Decision Log
 
+## 24 December 2026 — interface wording review, with AI-drafted Arabic
+
+| ID | Decision |
+| --- | --- |
+| D-233 | **One-time exception to D-216 and D-224 for the enumerated interface texts.** The founder asked Claude to review the 216 pending rows and to draft and approve the Arabic, then accepted the result on 24 December 2026. The revised English and the AI-drafted Arabic are applied for 212 rows, pinned in `tests/fixtures/arabic-research-approval.json`; earlier human-written approvals keep precedence. **No native Arabic speaker has checked this wording yet.** Four rows are unchanged and pending the lawyer: the Privacy and Terms bodies (O-7), the AI-assisted disclosure and the conflict notice. The screening table now uses the specification status names (Likely Compliant, Likely Non-Compliant, Requires Review, Insufficient Data). Two draft states, "Draft requested" and "Draft generated", were added afterwards because "Requested" and "Generated" already carry Arabic for other pages; the founder has not yet confirmed those two. This is not the public research copy approval: `PUBLIC_RESEARCH_COPY_APPROVED` stays false and O-9, O-10, O-11 and O-13 stay open. New research copy still needs human-authored Arabic. |
+
 ## Research review UX and admin side navigation (UI only)
 
 | ID | Decision |

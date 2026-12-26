@@ -12,7 +12,7 @@ export const slotLabels: Record<string, string> = {
   financial_highlights: "Financial highlights",
   strengths: "Strengths",
   risks: "Risks",
-  valuation_discussion: "Valuation discussion",
+  valuation_discussion: "Valuation context",
   what_would_change_the_view: "What could change this view",
   open_questions_for_analyst: "Questions for the analyst",
   data_limitations: "Data limitations",

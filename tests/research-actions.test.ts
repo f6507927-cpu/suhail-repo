@@ -38,7 +38,7 @@ describe("PR19 actual server action boundaries", () => {
     const form = new FormData();
     form.set("enabled", "true"); form.set("decision_id", "D-223"); form.set("lawyer_reference", "test-only evidence");
     expect(await changeResearchGate(form)).toEqual({ ok: false,
-      message: "Publishing remains off pending Arabic copy and Shariah review (O-13 and O-11)." });
+      message: "Publishing is off until the Arabic text, Shariah review and legal review are complete." });
     expect(auth.withAdminAction).not.toHaveBeenCalled();
   });
   it("runs each publication transition within the admin transaction before revalidating stock pages", async () => {

@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { researchArabic } from "../src/i18n/approved-arabic-research";
+
+const copy = (locale: string, source: string) => locale === "ar" ? researchArabic[source] : source;
 
 for (const locale of ["ar", "en"] as const) {
   test(`P4 ${locale} phone: gate off is blank; eligible stock shows the summary first without cookies or overflow`, async ({ page, context }) => {
@@ -17,16 +20,16 @@ for (const locale of ["ar", "en"] as const) {
     await expect(section).toBeVisible();
     await expect(section.locator("h2 + ul[data-research-summary] > li")).toHaveCount(3);
     await expect(section.locator("ul[data-research-summary] bdi.font-mono[dir=ltr]")).toHaveText("2");
-    await expect(section.getByText("Why this changed")).toBeVisible();
-    await expect(section.getByText("New filing evidence is available.")).toBeVisible();
-    await expect(section.getByText("What may be out of date")).toBeVisible();
+    await expect(section.getByText(copy(locale, "Why this changed"))).toBeVisible();
+    await expect(section.getByText(copy(locale, "New filing data is available."))).toBeVisible();
+    await expect(section.getByText(copy(locale, "Why this may be out of date"))).toBeVisible();
     if (locale === "ar") await expect(section.locator("[data-language-notice]")).toBeVisible();
     await section.locator("summary").click();
     await expect(section.getByText("Synthetic evidence record")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
     expect(await context.cookies()).toEqual([]);
     await page.goto(`/?locale=${locale}&mode=public&stock=hidden`);
-    await expect(section.getByText("The analyst’s view is not available for the current screening result.")).toBeVisible();
+    await expect(section.getByText(copy(locale, "The analyst’s view is not available for the current screening result."))).toBeVisible();
     await expect(section.getByText(/Synthetic private-to-public thesis|رأي المحلل في المثال التجريبي/)).toHaveCount(0);
   });
 }
@@ -139,9 +142,9 @@ test("settings start off and leave unconfigured thresholds blank", async ({ page
 
 test("admin list offers explicit reconciliation only for a requested draft and filters cleanly", async ({ page }) => {
   await page.goto("/?locale=en&mode=list");
-  await expect(page.getByText("Research prompts will not go live until O13 is approved.")).toHaveCount(0);
+  await expect(page.getByText("Research drafts cannot be generated until the research prompt is approved.")).toHaveCount(0);
   await expect(page.locator("[data-missing-coverage-note]")).toBeVisible();
-  const button = page.getByRole("button", { name: "Mark abandoned and release reservation", exact: true });
+  const button = page.getByRole("button", { name: "Mark as abandoned and release reserved tokens", exact: true });
   await expect(button).toHaveCount(1);
   await button.click();
   await expect(page.locator("#recording")).toContainText("abandoned-fixture");
@@ -158,12 +161,12 @@ for (const locale of ["ar", "en"]) {
   test(`${locale} phone queue shows counts and records only the explicitly requested draft`, async ({ page }) => {
     await page.goto(`/?locale=${locale}&mode=queue`);
     await expect(page.locator("html")).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
-    await expect(page.getByRole("heading", { name: "Research refresh queue" })).toBeVisible();
-    await expect(page.locator("dt").filter({ hasText: "New filing" }).locator("..").locator("dd")).toHaveText("2");
-    await expect(page.locator("dt").filter({ hasText: "Approval aged" }).locator("..").locator("dd")).toHaveText("0");
-    await expect(page.getByRole("button", { name: "Refresh in progress" })).toBeDisabled();
+    await expect(page.getByRole("heading", { name: copy(locale, "Research refresh queue") })).toBeVisible();
+    await expect(page.locator("dt").filter({ hasText: copy(locale, "New filing") }).locator("..").locator("dd")).toHaveText("2");
+    await expect(page.locator("dt").filter({ hasText: copy(locale, "Approval out of date") }).locator("..").locator("dd")).toHaveText("0");
+    await expect(page.getByRole("button", { name: copy(locale, "Refresh in progress") })).toBeDisabled();
     await expect(page.locator("#recording")).toBeEmpty();
-    await page.getByRole("button", { name: "Request refresh", exact: true }).click();
+    await page.getByRole("button", { name: copy(locale, "Request refresh"), exact: true }).click();
     expect(Object.fromEntries(JSON.parse(await page.locator("#recording").textContent() ?? "[]")))
       .toEqual({ draft_id: "approved-fixture" });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -171,13 +174,13 @@ for (const locale of ["ar", "en"]) {
   });
   test(`${locale} phone review highlights revised prose and ties unchanged passages to changed evidence`, async ({ page }) => {
     await page.goto(`/?locale=${locale}&mode=refresh`);
-    const highlights = page.getByRole("region", { name: "Changed passages", exact: true });
-    await expect(highlights.getByRole("heading", { name: "Changed passages" })).toBeVisible();
+    const highlights = page.getByRole("region", { name: copy(locale, "Changed passages"), exact: true });
+    await expect(highlights.getByRole("heading", { name: copy(locale, "Changed passages") })).toBeVisible();
     await expect(highlights.locator('p[lang="en"] mark')).toContainText("A recent filing changed the available evidence.");
     await expect(highlights.locator('p[lang="ar"] mark')).toContainText("غيّر التقرير الجديد البيانات المتاحة.");
     expect(await highlights.locator("[data-refresh-passage]").count()).toBeGreaterThan(1);
-    await expect(highlights.getByText("Changed evidence:").first()).toBeVisible();
-    await highlights.getByText("Packet changes").click();
+    await expect(highlights.getByText(copy(locale, "Changed evidence") + ":").first()).toBeVisible();
+    await highlights.getByText(copy(locale, "Packet changes")).click();
     await expect(highlights.locator("details").getByText("fin.total_revenue.FY2025", { exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: `generated-artifacts/research-ui/phone-${locale}-refresh.png` });
