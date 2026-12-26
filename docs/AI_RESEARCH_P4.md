@@ -38,7 +38,9 @@ already received by an open browser, but a reload cannot reuse cached research.
 
 No new menu item, no Editor’s Pick change, no extra step on the common path.
 New copy is registered in the Arabic review inventory. Until human-authored
-Arabic is approved, the English source and language notice are used. Only
+Arabic is approved, the English source and language notice are used. (D-233
+later applied AI-drafted Arabic to these labels; the disclosure and conflict
+notice stay in English for the lawyer, so the language notice remains.) Only
 synthetic fixtures are used for the Arabic/English 375×812 browser checks.
 
 ## Assumptions and decisions before enabling
