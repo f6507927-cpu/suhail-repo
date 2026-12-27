@@ -5,6 +5,10 @@ import { reviewText } from "../accounts/types";
 import styles from "../accounts/AdminUx.module.css";
 
 export { reviewText };
+/** Translates labels composed with " · ", such as "Risks · 1 · Arabic", part by part. */
+export function composedLabel(locale: Locale, label: string) {
+  return label.split(" · ").map(part => reviewText(locale, part)).join(" · ");
+}
 export type ResearchAction = (formData: FormData) => Promise<{ ok: boolean; message?: string; id?: string }>;
 export function ResearchFrame({ children }: { children: ReactNode }) {
   return <section data-admin-ux className={`${styles.root} mx-auto max-w-6xl`}>{children}</section>;

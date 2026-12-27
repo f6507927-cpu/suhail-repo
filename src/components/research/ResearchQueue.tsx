@@ -8,7 +8,7 @@ import type { Locale } from "../accounts/types";
 import { Heading, Message, ResearchFrame, reviewText, type ResearchAction } from "./research-ui";
 
 const labels: Record<StaleReason, string> = {
-  new_filing: "New filing", status_changed: "Screening changed", price_moved: "Price moved", aged: "Approval aged",
+  new_filing: "New filing", status_changed: "Screening updated", price_moved: "Price moved", aged: "Approval out of date",
 };
 export function ResearchQueue({ locale, rows, activeAnalyst, requestAction }: {
   locale: Locale; rows: QueueRow[]; activeAnalyst: boolean; requestAction: ResearchAction;

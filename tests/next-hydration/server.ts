@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { appendFile, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { spawn } from "node:child_process";
 
@@ -18,6 +18,9 @@ for (const name of ["src", "public", "content", "data"])
   await rm(path.join(out, name), { recursive: true, force: true });
 for (const name of ["src", "public", "content", "data", "package.json", "tsconfig.json", "next.config.ts", "postcss.config.mjs"])
   await cp(path.join(root, name), path.join(out, name), { recursive: true });
+// The copy is outside the root .gitignore rules, so Tailwind would scan its binary
+// .next cache and can turn random bytes into invalid CSS. Exclude the cache.
+await appendFile(path.join(out, "src/app/globals.css"), '\n@source not "../../.next";\n');
 const guards = await readFile("tests/next-hydration/guards.ts", "utf8");
 await cp(path.join(out, "src/lib/auth/guards.ts"), path.join(out, "src/lib/auth/guards-contract.ts"));
 await writeFile(path.join(out, "src/lib/auth/guards.ts"), guards

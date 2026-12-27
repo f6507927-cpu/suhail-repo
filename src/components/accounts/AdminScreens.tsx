@@ -22,6 +22,7 @@ import { formatNumber, formatTimestamp } from "@/lib/format";
 import { localePath } from "@/lib/auth/paths";
 import { Lockup } from "@/components/foundation/Lockup";
 import { activeAdminSection } from "@/lib/auth/admin-navigation";
+import { ResearchNavGroup } from "@/components/research/ResearchNavGroup";
 import styles from "./AdminUx.module.css";
 import { adminVersionLabel, uiNineText } from "@/i18n/admin-presentation";
 
@@ -62,6 +63,7 @@ export function AdminShell({
   currentPath,
   userLabel,
   userEmail,
+  researchInReviewCount = 0,
   children,
 }: {
   locale: Locale;
@@ -69,6 +71,7 @@ export function AdminShell({
   currentPath: string;
   userLabel: string;
   userEmail?: string | null;
+  researchInReviewCount?: number;
   children: ReactNode;
 }) {
   const visible = navItems.filter((item) => item.mode !== "admin" || role === "admin");
@@ -103,6 +106,7 @@ export function AdminShell({
                   <Icon aria-hidden="true" size={16} strokeWidth={1.6} />{reviewText(locale, label)}
                 </a>
               ))}
+              <ResearchNavGroup locale={locale} role={role} currentPath={currentPath} inReviewCount={researchInReviewCount} variant="mobile" />
             </nav>
           </details>
           <p className="px-3 pb-3 pt-1 text-xs text-muted-foreground">
@@ -125,6 +129,7 @@ export function AdminShell({
                 </a>
               );
             })}
+            <ResearchNavGroup locale={locale} role={role} currentPath={currentPath} inReviewCount={researchInReviewCount} variant="desktop" />
           </nav>
           <div className="mt-7 hidden border-t border-border px-3 pt-4 md:block">
             <span className="text-xs text-muted-foreground">{reviewText(locale, role)}</span>

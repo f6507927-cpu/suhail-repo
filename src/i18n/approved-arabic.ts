@@ -7,6 +7,7 @@ import { publicUiCopy } from "./presentation";
 import { uiOneBArabic } from "./approved-arabic-ui-one-b";
 import { uiNineLabels } from "./approved-arabic-ui-nine";
 import { uiOneBReviewProposals } from "./ui-one-b-review-proposals";
+import { researchArabic } from "./approved-arabic-research";
 import { methodologiesReviewProposals } from "./methodologies-review-proposals";
 
 // UI-1B removes runtime review markers; older approved wording wins.
@@ -265,5 +266,6 @@ export const approvedArabicCopy: Readonly<Record<string, string>> = Object.fromE
   // UI-9 only fills new vocabulary here: every earlier public/historical pair
   // retains precedence. Admin-specific overrides live at the admin UI boundary.
   // D-175 proposals have the lowest precedence: any approval wins.
-  Object.entries({ ...methodologiesReviewProposals, ...uiNineLabels, ...uiOneBReviewProposals, ...uiOneBArabic, ...stockRequestsArabic, ...homeUxSixArabic, ...stockUxFiveArabic, ...approvedCopy, ...batchTwo, ...publicUiCopy }).map(([source, text]) => [source, isolateArabicCode(text)]),
+  // D-233 AI-drafted wording ranks below every human-written approval.
+  Object.entries({ ...methodologiesReviewProposals, ...researchArabic, ...uiNineLabels, ...uiOneBReviewProposals, ...uiOneBArabic, ...stockRequestsArabic, ...homeUxSixArabic, ...stockUxFiveArabic, ...approvedCopy, ...batchTwo, ...publicUiCopy }).map(([source, text]) => [source, isolateArabicCode(text)]),
 );
