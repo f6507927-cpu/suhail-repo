@@ -7,7 +7,7 @@ import { Message, reviewText, type ResearchAction } from "./research-ui";
 
 const labels = { published: "Publish approved research", updated: "Publish approved refresh", withdrawn: "Withdraw publication" } as const;
 const reasons = { evidence_corrected: "Evidence was corrected", no_longer_current: "Research is no longer current",
-  editorial_withdrawal: "Editorial withdrawal" } as const;
+  editorial_withdrawal: "Editorial decision" } as const;
 
 export function PublicationControls({ locale, draftId, enabled, kind, action }: { locale: Locale; draftId: string;
   enabled: boolean; kind: PublicationKind; action: ResearchAction }) {
@@ -33,7 +33,7 @@ export function PublicationControls({ locale, draftId, enabled, kind, action }: 
     <summary className="min-h-11 cursor-pointer px-4 py-3 font-medium">{reviewText(locale, "Research publication")}</summary>
     <form className="space-y-3 p-4" onSubmit={submit}>
       <input type="hidden" name="draft_id" value={draftId} /><input type="hidden" name="kind" value={kind} />
-      {!enabled && <p>{reviewText(locale, "Publishing remains off pending Arabic copy and Shariah review (O-13 and O-11).")}</p>}
+      {!enabled && <p>{reviewText(locale, "Publishing is off until the Arabic text, Shariah review and legal review are complete.")}</p>}
       {kind === "withdrawn" && <label className="block">{reviewText(locale, "Withdrawal reason")}
         <select name="reason" required defaultValue="" disabled={!enabled} className="mt-2 block w-full border border-input bg-background p-2">
           <option value="" disabled>{reviewText(locale, "Choose a withdrawal reason")}</option>

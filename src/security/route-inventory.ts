@@ -13,6 +13,8 @@ export const routeInventory: Record<string, string> = {
   "src/lib/research/actions.ts#action:confirmResearchAnalystView": "admin-editor-aal2-active-analyst",
   "src/lib/research/actions.ts#action:regenerateResearchDraft": "admin-editor-aal2",
   "src/lib/research/actions.ts#action:saveResearchEdits": "admin-editor-aal2-active-analyst",
+  "src/lib/research/actions.ts#action:saveAndApproveResearchDraft": "admin-editor-aal2-active-analyst",
+  "src/lib/research/actions.ts#action:startResearchReview": "admin-editor-aal2-active-analyst",
   "src/lib/research/actions.ts#action:transitionResearchDraft": "admin-editor-aal2-active-analyst",
   "src/lib/research/actions.ts#action:saveResearchSettings": "admin-aal2",
   "src/lib/research/actions.ts#action:changeResearchGate": "admin-aal2",

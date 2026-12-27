@@ -1,5 +1,19 @@
 # Suhail — Decision Log
 
+## 24 December 2026 — interface wording review, with AI-drafted Arabic
+
+| ID | Decision |
+| --- | --- |
+| D-233 | **One-time exception to D-216 and D-224 for the enumerated interface texts.** The founder asked Claude to review the 216 pending rows and to draft and approve the Arabic, then accepted the result on 24 December 2026. The revised English and the AI-drafted Arabic are applied for 212 rows, pinned in `tests/fixtures/arabic-research-approval.json`; earlier human-written approvals keep precedence. **No native Arabic speaker has checked this wording yet.** Four rows are unchanged and pending the lawyer: the Privacy and Terms bodies (O-7), the AI-assisted disclosure and the conflict notice. The screening table now uses the specification status names (Likely Compliant, Likely Non-Compliant, Requires Review, Insufficient Data). Two draft states, "Draft requested" and "Draft generated", were added afterwards because "Requested" and "Generated" already carry Arabic for other pages; the founder has not yet confirmed those two. This is not the public research copy approval: `PUBLIC_RESEARCH_COPY_APPROVED` stays false and O-9, O-10, O-11 and O-13 stay open. New research copy still needs human-authored Arabic. |
+
+## Research review UX and admin side navigation (UI only)
+
+| ID | Decision |
+| --- | --- |
+| D-230 | **Research side navigation with sub-links.** Add a Research entry to the admin side navigation (`AdminShell` desktop sidebar and mobile drawer) visible to `admin` and `editor`, with sub-links Drafts (`/admin/research`), Refresh queue (`/admin/research/queue`), and admin-only Settings (`/admin/research/settings`), and active state across all three pages. `ResearchNavGroup` supports an optional `in_review` badge prop, but the shared `admin/(protected)/layout.tsx` omits a layout-wide count query to preserve the 5-query admin request budget enforced by `tests/performance-request.test.ts`. All new navigation labels live in `src/components/research/` and enter `docs/arabic-drafts.json` as `PENDING HUMAN-AUTHORED ARABIC` with English fallback. |
+| D-231 | **Evidence-first review page and automatic transition to `in_review`.** Upgrade `/admin/research/[id]` without changing migrations, validators, state machine, gates, or budget logic: compact metadata header (ticker, company, requester/time, packet date, model, state, small draft ID), sticky review bar with Approve / Save-and-approve (orchestrating the existing `in_review → edited → in_review → approved` transitions atomically) and plain-word disabled reasons, collapsible fields (changed or blocked open by default) with a single-language AR/EN toggle and paired read-only reference below, clickable validation issues using human field labels, in-place expandable evidence chips for `{{fig:…}}`/`{{cite:…}}`/cited IDs, live `{{fig:…}}` token protection and save validation, a read-only code-owned screening context table replacing the JSON dump, dirty-only edit-reason checkboxes, and a collapsed Regenerate disclosure showing estimated token cost. Opening a `generated` draft as an active analyst automatically transitions it to `in_review` with a `research_transition` audit event. |
+| D-232 | **Drafts list metadata, filtering, and coverage visibility.** Upgrade `/admin/research` to display ticker, company name, state, blocking count, requester, date, and age; add state, "Needs my review", and ticker/company search filters; show ticker and company name in the request dropdown; and explain when in-universe stocks are omitted for lacking an assigned coverage analyst. All new strings remain `PENDING HUMAN-AUTHORED ARABIC` with English fallback (no invented Arabic). |
+
 ## AI research P4 — gated stock-page publication
 
 | ID | Decision |
